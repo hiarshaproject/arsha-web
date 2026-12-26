@@ -417,6 +417,7 @@ h1 em, h2 em { font-weight: 500; color: var(--gold); }
 .image-tag {
   position: absolute;
   top: 14px; left: 14px;
+  z-index: 3;
   background: var(--silk-cream);
   color: var(--gold);
   padding: 8px 10px;
@@ -446,6 +447,7 @@ h1 em, h2 em { font-weight: 500; color: var(--gold); }
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
+  cursor: pointer;
 }
 
 /* ==========================================================
@@ -498,8 +500,6 @@ h1 em, h2 em { font-weight: 500; color: var(--gold); }
 
 /* ==========================================================
    7. SERVICE BANNER
-   Teks dikunci putih, TIDAK pakai variabel,
-   supaya tidak berubah hitam di mode gelap
    ========================================================== */
 .service-banner {
   background:
@@ -769,8 +769,8 @@ h1 em, h2 em { font-weight: 500; color: var(--gold); }
 .language-switch button, .theme-toggle { border: 0; background: transparent; color: var(--bordeaux-noir); cursor: pointer; font: 700 11px var(--sans); padding: 7px 3px; }
 .language-switch button.active { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
 .theme-toggle {
-   border: 1px solid var(--line);  
-   display: inline-flex;
+  border: 1px solid var(--line);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 38px;
@@ -865,9 +865,6 @@ h1 em, h2 em { font-weight: 500; color: var(--gold); }
 
 /* ==========================================================
    13. PENGUNCI WARNA PUTIH
-   Harus tetap di paling bawah file.
-   Section berlatar foto gelap: teks selalu putih,
-   di mode terang maupun gelap.
    ========================================================== */
 .service-banner,
 .service-banner h2,
@@ -891,4 +888,140 @@ h1 em, h2 em { font-weight: 500; color: var(--gold); }
 :root[data-theme="dark"] .announcement {
   background: #11233B !important;
   color: #FFFFFF !important;
+}
+
+/* ==========================================================
+   14. PREVIEW UNDANGAN FULL DI KARTU KATALOG (baru)
+   Cover undangan memenuhi penuh kotak kartu,
+   klik membuka popup undangan asli.
+   ========================================================== */
+
+/* Buka kunci klik khusus kartu undangan
+   (.product-image lain tetap pointer-events: none) */
+.product-card .product-image.invitation-preview-wrap {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0;
+  background: #000;
+  /* Tinggi kotak sama dengan kartu lain (1/1).
+     Kalau mau lebih tinggi seperti layar HP,
+     ganti jadi aspect-ratio: 3 / 4; */
+  aspect-ratio: 1 / 1;
+}
+
+/* Iframe undangan full mentok semua tepi kotak */
+.product-card .phone-mockup {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.product-card .phone-mockup iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none; /* klik tembus ke tombolnya */
+}
+
+.phone-mockup__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(17, 35, 59, .72);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Popup preview undangan */
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 21, 36, .9);
+}
+
+.preview-modal.is-open {
+  display: flex;
+}
+
+.preview-modal iframe {
+  width: min(460px, 100vw);
+  height: 100dvh;
+  border: 0;
+  background: #FFFFFF;
+}
+
+.preview-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(17, 35, 59, .55);
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.preview-modal__open {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 24px;
+  border-radius: 999px;
+  background: #11233B;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, .45);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+
+@media (min-width: 768px) {
+  .preview-modal iframe {
+    height: min(920px, 94dvh);
+    border-radius: 28px;
+  }
+}
+
+/* Di HP kotak undangan dibuat lebih tinggi
+   supaya cover tidak kepotong atas-bawah */
+@media (max-width: 680px) {
+  .product-card .product-image.invitation-preview-wrap {
+    aspect-ratio: 3 / 4;
+  }
 }
