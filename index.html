@@ -10,8 +10,126 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
+
+  <!-- ===== CSS PREVIEW UNDANGAN (baru) ===== -->
+  <style>
+    .invitation-preview-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      background: linear-gradient(160deg, #f3ead9 0%, #e9dcc2 100%);
+      overflow: hidden;
+    }
+
+    .phone-mockup {
+      position: relative;
+      display: block;
+      width: min(230px, 68vw);
+      aspect-ratio: 9 / 19.5;
+      margin: 0 auto;
+      padding: 0;
+      border: 9px solid #1c1c1e;
+      border-radius: 40px;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+      box-shadow: 0 24px 50px rgba(64, 43, 14, 0.28);
+      transition: transform 0.3s ease;
+    }
+
+    .phone-mockup:hover {
+      transform: translateY(-6px);
+    }
+
+    .phone-mockup iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .phone-mockup__hint {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(28, 28, 30, 0.72);
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 14, 8, 0.88);
+    }
+
+    .preview-modal.is-open {
+      display: flex;
+    }
+
+    .preview-modal iframe {
+      width: min(460px, 100vw);
+      height: 100dvh;
+      border: 0;
+      background: #fff;
+    }
+
+    .preview-modal__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .preview-modal__open {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #b98932;
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .preview-modal iframe {
+        height: min(920px, 94dvh);
+        border-radius: 28px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -133,18 +251,25 @@
           <a class="order-link" href="https://linktr.ee/hi.arshaproject" target="_blank" rel="noopener"><span data-id="PESAN SEKARANG" data-en="ORDER NOW">ORDER NOW</span><span></span></a>
         </article>
 
-    <article class="product-card">
-          <a class="product-image" href="images/I3.jpg" target="_blank" rel="noopener">
-            <img src="images/I3.jpg" alt="Gift set bernuansa natural" loading="lazy">
-          </a>
+        <!-- ===== KARTU UNDANGAN: HP HIDUP, KLIK UNTUK PREVIEW (baru) ===== -->
+        <article class="product-card">
+          <div class="product-image invitation-preview-wrap">
+            <button class="phone-mockup" type="button"
+                    data-preview="invitation.html"
+                    aria-label="Lihat preview undangan digital">
+              <iframe src="invitation.html" title="Preview Undangan Digital" loading="lazy" tabindex="-1"></iframe>
+              <span class="phone-mockup__hint" data-id="Klik untuk melihat" data-en="Tap to view">Tap to view</span>
+            </button>
+            <span class="image-tag" data-id="COBA LANGSUNG" data-en="LIVE PREVIEW">LIVE PREVIEW</span>
+          </div>
           <div class="product-info">
             <div>
-              <h3> One link, Every detail</h3>
-              <p data-id="Setiap kisah cinta layak diawali dengan indah" data-en="Every love story deserves a beautiful beginning">A timeless touch for your celebration</p>
+              <h3>One link, Every detail</h3>
+              <p data-id="Setiap kisah cinta layak diawali dengan indah" data-en="Every love story deserves a beautiful beginning">Every love story deserves a beautiful beginning</p>
             </div>
             <span class="product-number">02</span>
           </div>
-          <a class="order-link" href="https://linktr.ee/hi.arshaproject" target="_blank" rel="noopener"><span data-id="PESAN SEKARANG" data-en="ORDER NOW">ORDER NOW</span><span></span></a>
+          <a class="order-link" href="#" data-preview="invitation.html"><span data-id="LIHAT UNDANGAN" data-en="VIEW INVITATION">VIEW INVITATION</span><span></span></a>
         </article>
 
         <article class="product-card">
@@ -180,7 +305,7 @@
           <li data-id="Logo &amp; karya custom" data-en="Custom logo &amp; artwork">Custom logo &amp; artwork</li>
           <li data-id="Hadiah penuh makna untuk setiap acara" data-en="Thoughtful gifts for every occasion">Thoughtful gifts for every occasion</li>
         </ul>
-        <a class="button button-dark" href="Mug.htmlb" target="_blank" rel="noopener" data-id="CUSTOM MUG KAMU" data-en="CUSTOMIZE YOUR MUG">CUSTOMIZE YOUR MUG</a>
+        <a class="button button-dark" href="Mug.html" target="_blank" rel="noopener" data-id="CUSTOM MUG KAMU" data-en="CUSTOMIZE YOUR MUG">CUSTOMIZE YOUR MUG</a>
       </div>
     </section>
 
@@ -225,6 +350,51 @@
     </div>
 
   </footer>
+
+  <!-- ===== POPUP PREVIEW UNDANGAN (baru) ===== -->
+  <div class="preview-modal" id="previewModal" aria-hidden="true">
+    <button class="preview-modal__close" id="previewClose" type="button" aria-label="Tutup preview">&times;</button>
+    <iframe id="previewFrame" title="Preview Undangan Digital"></iframe>
+    <a class="preview-modal__open" id="previewOpen" href="#" target="_blank" rel="noopener"
+       data-id="Buka Layar Penuh" data-en="Open Full Screen">Open Full Screen</a>
+  </div>
+
+  <!-- ===== JS PREVIEW UNDANGAN (baru) ===== -->
+  <script>
+    (function () {
+      var modal = document.getElementById('previewModal');
+      var frame = document.getElementById('previewFrame');
+      var openLink = document.getElementById('previewOpen');
+      var closeBtn = document.getElementById('previewClose');
+
+      document.querySelectorAll('[data-preview]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          var url = el.getAttribute('data-preview');
+          frame.src = url;
+          openLink.href = url;
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closePreview() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        frame.src = '';
+        document.body.style.overflow = '';
+      }
+
+      closeBtn.addEventListener('click', closePreview);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closePreview();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closePreview();
+      });
+    })();
+  </script>
 
 </body>
 </html>
