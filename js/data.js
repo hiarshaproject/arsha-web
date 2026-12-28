@@ -132,7 +132,7 @@ window.ARSHA_DATA = {
       id: 'bali-classic',
       slug: 'bali-classic',
       theme: 'ivory',
-      bestseller: true,
+      bestseller: false,
       coupleSample: { first: 'Made', second: 'Wahyu' },
       dateSample: '14 · 08 · 2027',
       image: 'assets/images/invitation-bali-classic.jpg',
