@@ -76,38 +76,29 @@
 
   /* ------------------------------------------------------------------------
      02. Invitation Templates Renderer
+     Pratinjau di kartu adalah website undangannya langsung (iframe),
+     diambil dari previewUrl di data.js.
      ------------------------------------------------------------------------ */
   function renderInvitations() {
     const container = document.getElementById('invitation-grid');
     if (!container || !window.ARSHA_DATA) return;
 
-    const demoBase = resolvePath('pages/invitation-demo.html');
-
     container.innerHTML = window.ARSHA_DATA.invitationTemplates
       .map((tpl) => {
         const lang = window.ArshaLang.get();
         const waMsg = lang === 'en'
-          ? `Hello Arsha Project, I would like to order the "${tpl.name}" Digital wedding invitation template.`
-          : `Halo Arsha Project, saya tertarik memesan template undangan Digital "${tpl.name}".`;
-        const demoUrl = tpl.previewUrl || `${demoBase}?template=${encodeURIComponent(tpl.slug)}`;
+          ? `Hello Arsha Project, I would like to order the "${tpl.name}" digital wedding invitation template.`
+          : `Halo Arsha Project, saya tertarik memesan template undangan digital "${tpl.name}".`;
+
+        const preview = tpl.previewUrl
+          ? `<iframe src="${tpl.previewUrl}" title="Pratinjau ${tpl.name}" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>`
+          : `<img src="${resolvePath(tpl.image)}" alt="${tpl.name}" loading="lazy" decoding="async" />`;
 
         return `
           <article class="invitation-card reveal is-visible">
             <div class="invitation-preview theme-${tpl.theme}">
-              <div class="invitation-preview-photo">
-                <img src="${resolvePath(tpl.image)}" alt="${tpl.name}" loading="lazy" decoding="async" />
-              </div>
-              <div class="invitation-preview-scrim"></div>
+              <div class="invitation-preview-frame">${preview}</div>
               ${tpl.bestseller ? `<span class="badge-bestseller">${window.ArshaLang.t('common.bestseller')}</span>` : ''}
-              <div class="invitation-mockup-content">
-                <span class="invitation-mockup-kicker">The Wedding of</span>
-                <div class="invitation-mockup-names">
-                  ${tpl.coupleSample.first}
-                  <em>&amp;</em>
-                  ${tpl.coupleSample.second}
-                </div>
-                <span class="invitation-mockup-date">${tpl.dateSample}</span>
-              </div>
             </div>
             <div class="invitation-body">
               <div class="catalog-meta-row">
@@ -117,7 +108,7 @@
               <h3 class="invitation-title">${tpl.name}</h3>
               <p class="invitation-desc">${window.ArshaLang.loc(tpl.desc)}</p>
               <div class="invitation-actions">
-                <a class="btn btn-outline" href="${demoUrl}" target="_blank" rel="noopener noreferrer">${window.ArshaLang.t('common.view_demo')}</a>
+                <button type="button" class="btn btn-outline" data-demo-open="${tpl.previewUrl || ''}" data-demo-name="${tpl.name}">${window.ArshaLang.t('common.view_demo')}</button>
                 <a class="btn btn-primary" href="${window.ArshaNav.buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer">${window.ArshaLang.t('common.order_now')}</a>
               </div>
             </div>
@@ -128,7 +119,70 @@
   }
 
   /* ------------------------------------------------------------------------
-     03. Seserahan Collection Renderer (wedding.html)
+     03. Demo Undangan Langsung (modal)
+     Modal dibuat otomatis, tidak perlu tambahan di HTML.
+     ------------------------------------------------------------------------ */
+  function initInvitationDemo() {
+    if (!document.getElementById('invitation-grid')) return;
+
+    let modal = document.getElementById('demo-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'demo-modal';
+      modal.id = 'demo-modal';
+      modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-label', 'Demo undangan');
+      modal.innerHTML = `
+        <div class="demo-modal-backdrop" data-demo-close></div>
+        <div class="demo-modal-box">
+          <div class="demo-modal-head">
+            <span class="demo-modal-title" id="demo-title">Demo Undangan</span>
+            <div class="demo-modal-actions">
+              <a class="demo-modal-link" id="demo-open-full" href="#" target="_blank" rel="noopener noreferrer">Buka Penuh</a>
+              <button type="button" class="demo-modal-close" data-demo-close aria-label="Tutup demo">&times;</button>
+            </div>
+          </div>
+          <iframe class="demo-modal-frame" id="demo-frame" title="Demo undangan langsung"></iframe>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    const frame = modal.querySelector('#demo-frame');
+    const title = modal.querySelector('#demo-title');
+    const openFull = modal.querySelector('#demo-open-full');
+
+    const open = (url, name) => {
+      if (!url) return;
+      frame.src = url;
+      title.textContent = name || 'Demo Undangan';
+      openFull.href = url;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+    };
+
+    const close = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      frame.src = 'about:blank';
+    };
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-demo-open]');
+      if (btn) open(btn.getAttribute('data-demo-open'), btn.getAttribute('data-demo-name'));
+      if (e.target.closest('[data-demo-close]')) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     04. Seserahan Collection Renderer (wedding.html)
      ------------------------------------------------------------------------ */
   function renderSeserahanCatalog() {
     const container = document.getElementById('seserahan-catalog');
@@ -164,7 +218,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     04. Mug Catalog (gifts-custom.html)
+     05. Mug Catalog (gifts-custom.html)
      ------------------------------------------------------------------------ */
   function renderMugCatalog() {
     const container = document.getElementById('mug-catalog');
@@ -202,7 +256,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     05. Mug Personalizer Studio (gifts-custom.html)
+     06. Mug Personalizer Studio (gifts-custom.html)
      Foto pratinjau diambil dari mugStudio di data.js,
      terpisah dari mugProducts.
      ------------------------------------------------------------------------ */
@@ -248,7 +302,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     06. Content Creation Packages (visual-content.html)
+     07. Content Creation Packages (visual-content.html)
      ------------------------------------------------------------------------ */
   function renderContentPackages() {
     const container = document.getElementById('content-packages');
@@ -282,7 +336,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     07. Editorial Testimonial Carousel
+     08. Editorial Testimonial Carousel
      ------------------------------------------------------------------------ */
   function initTestimonials() {
     const wrap = document.querySelector('[data-testimonials]');
@@ -349,7 +403,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     08. Scroll Reveal Observer
+     09. Scroll Reveal Observer
      ------------------------------------------------------------------------ */
   function initScrollReveal() {
     const items = document.querySelectorAll('.reveal');
@@ -378,6 +432,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initHeroSlideshow();
     renderInvitations();
+    initInvitationDemo();
     renderSeserahanCatalog();
     renderMugCatalog();
     initMugStudio();
