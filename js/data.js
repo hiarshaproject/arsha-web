@@ -8,7 +8,7 @@ window.ARSHA_DATA = {
   business: {
     brandName: 'Arsha Project',
     headerLogo: 'Arsha Project',
-    tagline: 'Thoughtful Moments & Details',
+    tagline: 'ARSHA | Thoughtful Moments & Details',
     whatsappNumber: '6282314084561',
     whatsappDisplay: '+62 823-1408-4561',
     instagramHandle: '@arshaproject.id',
@@ -170,7 +170,7 @@ window.ARSHA_DATA = {
       coupleSample: { first: 'Dimas', second: 'Aulia' },
       dateSample: '20 · 11 · 2027',
       image: 'assets/images/invitation-bali-luxury.jpg',
-      previewUrl: 'https://invitation3-arsha.vercel.app/',
+      previewUrl: 'https://invitation4-arsha.vercel.app/',
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Luxury',
       desc: {
