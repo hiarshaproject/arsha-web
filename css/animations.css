@@ -1,82 +1,161 @@
 /* ==========================================================================
-   ARSHA PROJECT — Editorial Animations & Micro-interactions
-   Subtle, calm motion honoring prefers-reduced-motion
+   ARSHA PROJECT - Editorial Animations & Micro-interactions
+   Gerakan halus dan tenang, menghormati prefers-reduced-motion.
+   Catatan: variabel easing memakai --ease dari style.css
    ========================================================================== */
 
+/* 1. Keyframes */
 @keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* 2. Marquee */
 .marquee-track {
   animation: marqueeScroll 38s linear infinite;
+  will-change: transform;
 }
+.marquee-band:hover .marquee-track { animation-play-state: paused; }
 
-.marquee-band:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Scroll Reveal */
+/* 3. Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s var(--ease-editorial), transform 0.55s var(--ease-editorial);
+  transform: translateY(26px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  will-change: opacity, transform;
 }
-
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
 
-.reveal-delay-1 { transition-delay: 0.06s; }
-.reveal-delay-2 { transition-delay: 0.12s; }
-.reveal-delay-3 { transition-delay: 0.18s; }
+/* 4. Hero: tulisan muncul berurutan, foto bergerak pelan */
+.hero-copy > *,
+.page-hero-inner > * {
+  animation: fadeSlideUp 0.9s var(--ease) both;
+}
+.hero-copy > *:nth-child(1), .page-hero-inner > *:nth-child(1) { animation-delay: 0.08s; }
+.hero-copy > *:nth-child(2), .page-hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-copy > *:nth-child(3), .page-hero-inner > *:nth-child(3) { animation-delay: 0.34s; }
+.hero-copy > *:nth-child(4), .page-hero-inner > *:nth-child(4) { animation-delay: 0.48s; }
+.hero-copy > *:nth-child(5), .page-hero-inner > *:nth-child(5) { animation-delay: 0.6s; }
 
-/* Subtle line draw for hero entrance */
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-slide.active img { animation: heroZoom 7s var(--ease) both; }
+.page-hero-bg img { animation: heroZoom 6s var(--ease) both; }
+
+/* 5. Kartu katalog muncul berurutan */
+.catalog-card,
+.invitation-card,
+.service-card,
+.gallery-item,
+.step-item {
+  animation: fadeSlideUp 0.7s var(--ease) both;
+}
+.catalog-grid > *:nth-child(2),
+.invitation-grid > *:nth-child(2),
+.services-grid > *:nth-child(2),
+.steps-grid > *:nth-child(2) { animation-delay: 0.1s; }
+.catalog-grid > *:nth-child(3),
+.invitation-grid > *:nth-child(3),
+.services-grid > *:nth-child(3),
+.steps-grid > *:nth-child(3) { animation-delay: 0.2s; }
+.catalog-grid > *:nth-child(4),
+.steps-grid > *:nth-child(4) { animation-delay: 0.3s; }
+.catalog-grid > *:nth-child(5) { animation-delay: 0.4s; }
+.catalog-grid > *:nth-child(6) { animation-delay: 0.5s; }
+
+/* 6. Garis eyebrow memanjang */
+.eyebrow { position: relative; }
+.section-header .eyebrow::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-top: 0.65rem;
+  background: var(--taupe);
+  transform-origin: left;
+  animation: lineGrow 0.9s var(--ease) 0.2s both;
+}
+.section-header.centered .eyebrow::after {
+  margin-inline: auto;
+  transform-origin: center;
 }
 
-.hero-copy > * {
-  animation: fadeSlideUp 0.9s var(--ease-editorial) both;
+/* 7. Sentuhan di HP: pengganti hover */
+@media (hover: none) {
+  .btn:active,
+  .catalog-card:active,
+  .invitation-card:active,
+  .service-card:active,
+  .gallery-item:active,
+  .filter-btn:active,
+  .mobile-nav-link:active {
+    transform: scale(0.985);
+    transition: transform 0.15s var(--ease);
+  }
+  .catalog-card:active .catalog-media img,
+  .service-card:active .service-card-media img,
+  .gallery-item:active img {
+    transform: scale(1.05);
+  }
+  .marquee-track { animation-duration: 24s; }
+  .reveal { transform: translateY(34px); }
 }
 
-.hero-copy > *:nth-child(1) { animation-delay: 0.08s; }
-.hero-copy > *:nth-child(2) { animation-delay: 0.2s; }
-.hero-copy > *:nth-child(3) { animation-delay: 0.34s; }
-.hero-copy > *:nth-child(4) { animation-delay: 0.46s; }
+/* 8. Layar kecil */
+@media (max-width: 768px) {
+  .hero-copy > *,
+  .page-hero-inner > * { animation-duration: 0.75s; }
+  .catalog-card,
+  .invitation-card,
+  .service-card { animation-duration: 0.6s; }
+}
 
-/* Respect Reduced Motion */
+/* 9. Hormati pengaturan kurangi gerakan */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .marquee-track {
-    animation: none;
-  }
-
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-
   .hero-slide img,
-  .hero-copy > * {
+  .page-hero-bg img,
+  .hero-copy > *,
+  .page-hero-inner > *,
+  .catalog-card,
+  .invitation-card,
+  .service-card,
+  .gallery-item,
+  .step-item,
+  .section-header .eyebrow::after {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    opacity: 1 !important;
   }
 }
