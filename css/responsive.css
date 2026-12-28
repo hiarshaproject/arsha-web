@@ -1,0 +1,166 @@
+/* ==========================================================================
+   ARSHA PROJECT — Responsive Stylesheet
+   Mobile-first adaptations & graceful breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .services-grid,
+  .invitation-grid,
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorial-caption-tag {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .steps-grid::before {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav-center,
+  .header-actions .lang-switcher,
+  .header-actions .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-content-wrap {
+    grid-template-columns: 1fr;
+    align-items: flex-end;
+    gap: 2.5rem;
+  }
+
+  .hero-meta {
+    justify-self: start;
+    align-items: flex-start;
+  }
+
+  .editorial-split,
+  .contact-layout,
+  .studio-box {
+    grid-template-columns: 1fr;
+  }
+
+  .dual-panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dual-panel + .dual-panel {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .dual-panel {
+    min-height: 430px;
+  }
+
+  .section-header.split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid,
+  .invitation-grid,
+  .catalog-grid,
+  .steps-grid,
+  .footer-top,
+  .form-grid,
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry-grid {
+    column-count: 1;
+  }
+
+  .invitation-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 10.5vw, 3.1rem);
+  }
+
+  .hero-cta-row {
+    width: 100%;
+  }
+
+  .hero-cta-row .btn {
+    flex: 1 1 auto;
+  }
+
+  .editorial-caption-tag {
+    position: static;
+    margin-top: 1rem;
+    max-width: none;
+  }
+
+  .lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-prev {
+    left: 0.75rem;
+    top: auto;
+    bottom: 1.5rem;
+    transform: none;
+  }
+
+  .lightbox-next {
+    right: 0.75rem;
+    top: auto;
+    bottom: 1.5rem;
+    transform: none;
+  }
+
+  .wa-float span {
+    display: none;
+  }
+
+  .wa-float {
+    padding: 0.9rem;
+    border-radius: 50%;
+  }
+
+  .final-cta::before {
+    inset: 0.75rem;
+  }
+
+  .filter-bar {
+    gap: 0.5rem 1.2rem;
+  }
+
+  .filter-btn::after {
+    bottom: -0.3rem;
+  }
+}
