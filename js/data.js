@@ -140,8 +140,8 @@ window.ARSHA_DATA = {
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Classic',
       desc: {
-        id: 'Desain editorial putih bersih dengan tipografi serif klasik, alur cerita cinta, galeri penuh, dan fitur RSVP interaktif.',
-        en: 'Airy ivory editorial layout with classic serif typography, love story timeline, full gallery, and live RSVP form.'
+        id: 'Bagikan kabar bahagia dengan undangan digital bernuansa Bali yang hangat dan anggun. Bingkai emas, hiasan bunga kamboja, dan tipografi yang lembut menghadirkan kesan klasik sejak pertama kali dibuka.',
+        en: 'Share your happy news with a warm, graceful digital invitation inspired by Bali. A golden frame, frangipani accents and flowing script create a timeless feel from the very first screen.'
       },
       price: 'Rp 149k'
     },
@@ -157,8 +157,8 @@ window.ARSHA_DATA = {
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Elegant',
       desc: {
-        id: 'Palet Navy Blue dan aksen warm taupe yang mewah dan berwibawa untuk perayaan pernikahan malam yang intim.',
-        en: 'Deep Navy Blue paired with warm taupe accents, crafted for refined evening receptions and intimate celebrations.'
+        id: 'Undangan digital untuk pasangan yang menyukai keindahan yang tenang dan modern. Foto Anda menjadi pusat perhatian, dibingkai garis tipis, tipografi serif yang elegan, dan warna-warna hangat yang natural.',
+        en: 'A digital invitation for couples who love a calm, modern aesthetic. Your photo takes center stage, framed by fine lines, elegant serif type and warm, natural tones.'
       },
       price: 'Rp 149k'
     },
