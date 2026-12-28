@@ -196,17 +196,6 @@ h4 { font-size: 1.15rem; }
   width: auto;
   display: block;
 }
-/*Logo: terang saat dark mode / di atas hero */
-    .brand-logo-img { height: 48px; width: auto; display: block; }
-    .footer-logo { width: 220px; max-width: 100%; height: auto; display: block; }
-
-    [data-theme="dark"] .brand-logo-img,
-    .site-header.over-hero .brand-logo-img {
-      content: url("assets/images/log-light.png");
-    }
-    [data-theme="dark"] .footer-logo {
-      content: url("assets/images/log-light.png");
-    }
 .brand-logo-sub {
   font-family: var(--font-ui); font-size: 0.56rem;
   letter-spacing: 0.34em; text-transform: uppercase;
