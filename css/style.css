@@ -196,10 +196,23 @@ h4 { font-size: 1.15rem; }
   width: auto;
   display: block;
 }
+.brand-logo-img {
+  display: block;
+  width: auto;
+  max-width: 160px;
+  height: 34px;
+  object-fit: contain;
+  object-position: left center;
+}
 .brand-logo-sub {
-  font-family: var(--font-ui); font-size: 0.56rem;
-  letter-spacing: 0.34em; text-transform: uppercase;
-  margin-top: 0.25rem; opacity: 0.8;
+display: block;
+  margin-top: 5px;
+  font-family: var(--font-ui);
+  font-size: 0.52rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.8;
 }
 .nav-center { display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 2.75rem); justify-self: center; }
 .nav-link {
