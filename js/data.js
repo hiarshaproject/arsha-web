@@ -174,8 +174,8 @@ window.ARSHA_DATA = {
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Luxury',
       desc: {
-        id: 'Komposisi tenang bergaya majalah dengan sentuhan linen hangat, navigasi ringkas, amplop digital, dan hitung mundur.',
-        en: 'Serene magazine-inspired composition with warm linen tones, streamlined navigation, digital gift, and countdown.'
+        id: 'Nuansa Bali yang mewah dengan bingkai emas dan foto sampul layar penuh, untuk pernikahan yang terasa agung sejak undangan dibuka',
+        en: 'A luxurious Balinese design with gold detailing and a full-screen cover photo, for a celebration that feels grand from the first tap.'
       },
       price: 'Rp 150k +'
     }
