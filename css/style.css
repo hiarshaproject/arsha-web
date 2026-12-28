@@ -196,7 +196,6 @@ h4 { font-size: 1.15rem; }
   width: auto;
   display: block;
 }
-
 /*Logo: terang saat dark mode / di atas hero */
     .brand-logo-img { height: 48px; width: auto; display: block; }
     .footer-logo { width: 220px; max-width: 100%; height: auto; display: block; }
@@ -207,16 +206,6 @@ h4 { font-size: 1.15rem; }
     }
     [data-theme="dark"] .footer-logo {
       content: url("assets/images/log-light.png");
-    }
-
-    .section-title-gap { margin-top: 0.9rem; }
-    .section-flush { padding-top: 0; padding-bottom: 0; }
-    .eyebrow-gap { margin-bottom: 1.5rem; }
-    .eyebrow-taupe { color: var(--color-taupe-light); }
-    .mobile-drawer-brand {
-      font-family: var(--font-ui); font-size: 0.65rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--text-accent);
     }
 .brand-logo-sub {
   font-family: var(--font-ui); font-size: 0.56rem;
