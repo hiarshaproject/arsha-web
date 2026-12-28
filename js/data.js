@@ -3,7 +3,7 @@
    Ubah nomor WhatsApp, katalog, harga, dan foto cukup dari file ini.
    Semua path foto ditulis dari root, tanpa ../ di depan.
    ========================================================================== */
-
+  
 window.ARSHA_DATA = {
   business: {
     brandName: 'Arsha Project',
@@ -61,7 +61,7 @@ window.ARSHA_DATA = {
       id: 'ivory-acrylic',
       name: { id: 'Seri Ivory Acrylic', en: 'Ivory Acrylic Series' },
       tag: { id: 'Signature', en: 'Signature' },
-      /*price: 'Rp 185.000 / box',*/
+      /* price: 'Rp 185.000 / box', */
       image: 'assets/images/seserahan-portrait.jpg',
       desc: {
         id: 'Kotak kaca dan akrilik bening dengan tatakan satin ivory, anggrek phalaenopsis putih, dan sentuhan pita linen hangat.',
@@ -69,10 +69,10 @@ window.ARSHA_DATA = {
       }
     },
     {
-       id: 'royal-gold',
+      id: 'royal-gold',
       name: { id: 'Seri Royal Gold', en: 'Royal Gold Series' },
       tag: { id: 'Bestseller', en: 'Bestseller' },
-      /*price: 'Rp 210.000 / box',*/
+      /* price: 'Rp 210.000 / box', */
       image: 'assets/images/hero-seserahan.jpg',
       desc: {
         id: 'Nampan ukiran emas klasik dengan box akrilik bening, dirangkai bunga lili pink dan mawar lembut untuk kesan mewah yang hangat dan berkelas.',
@@ -83,15 +83,15 @@ window.ARSHA_DATA = {
       id: 'artisan-jewelry',
       name: { id: 'Seri Keepsake Ring & Jewelry', en: 'Keepsake Ring & Jewelry Box' },
       tag: { id: 'Curated', en: 'Curated' },
-      /*price: 'Rp 165.000 / box',*/
+      /* price: 'Rp 165.000 / box', */
       image: 'assets/images/gallery-seserahan-jewelry.jpg',
       desc: {
         id: 'Kotak akrilik mungil untuk cincin, perhiasan, atau mahar dengan bantalan linen lembut dan detail mutiara halus.',
         en: 'Compact acrylic display for rings, jewelry, or dowry styled on soft linen cushions with delicate pearl accents.'
       }
-    },
+    }
     /*
-    {
+    ,{
       id: 'minimal-perfume',
       name: { id: 'Seri Beauty & Fragrance', en: 'Beauty & Fragrance Tray' },
       tag: { id: 'Custom', en: 'Custom' },
@@ -101,10 +101,8 @@ window.ARSHA_DATA = {
         id: 'Penataan eksklusif untuk koleksi parfum, skincare, dan kosmetik dengan lipatan sutra ivory yang rapi.',
         en: 'Tailored display arrangement for fragrances, skincare, and beauty essentials framed in draped ivory silk.'
       }
-    },
-    */
-    /*
-    {
+    }
+    ,{
       id: 'heritage-box',
       name: { id: 'Seri Rigid Linen Gift Box', en: 'Rigid Linen Gift Box' },
       tag: { id: 'Premium', en: 'Premium' },
@@ -114,9 +112,8 @@ window.ARSHA_DATA = {
         id: 'Box tertutup berlapis kain linen dengan ikatan pita beludru navy untuk kesan elegan, kokoh, dan privat.',
         en: 'Closed rigid linen keepsake box finished with a navy velvet bow for a refined and durable presentation.'
       }
-    },*/
-    
-    /*{
+    }
+    ,{
       id: 'full-set-curated',
       name: { id: 'Paket Lengkap 7-11 Box', en: 'Full Curated Set (7-11 Boxes)' },
       tag: { id: 'Full Package', en: 'Full Package' },
@@ -126,7 +123,8 @@ window.ARSHA_DATA = {
         id: 'Kurasi menyeluruh sesuai palet warna lamaran Anda, lengkap dengan konsultasi konsep dan label nama personal.',
         en: 'End-to-end curation tailored to your engagement color palette, complete with concept styling and name tags.'
       }
-    }*/
+    }
+    */
   ],
 
   invitationTemplates: [
@@ -183,69 +181,19 @@ window.ARSHA_DATA = {
     }
   ],
 
-
   galleryItems: [
-    {
-      id: 'g1',
-      category: 'wedding',
-      image: 'assets/images/gallery-wedding-hall.jpg',
-
-    },
-    {
-      id: 'g2',
-      category: 'product',
-      image: 'assets/images/gallery-product-seserahan.jpg',
-    },
-    {
-      id: 'g3',
-      category: 'wedding',
-      image: 'assets/images/gallery-wedding-bouquet.jpg',
-    },
-    {
-      id: 'g4',
-      category: 'event',
-      image: 'assets/images/gallery-event-stationery.jpg',
-    },
-    {
-      id: 'g5',
-      category: 'wedding',
-      image: 'assets/images/wedding-bride.jpg',
-    },
-    {
-      id: 'g6',
-      category: 'product',
-      image: 'assets/images/gallery-product-mug-navy.jpg',
-    },
-    {
-      id: 'g7',
-      category: 'family',
-      image: 'assets/images/hero-wedding.jpg',
-    },
-    {
-      id: 'g8',
-      category: 'event',
-      image: 'assets/images/gallery-content-studio.jpg',
-    },
-    {
-      id: 'g9',
-      category: 'product',
-      image: 'assets/images/gallery-product-mug-ivory.jpg',
-    },
-    {
-      id: 'g10',
-      category: 'family',
-      image: 'assets/images/gallery-event-floral.jpg',
-    },
-    {
-      id: 'g11',
-      category: 'graduation',
-      image: 'assets/images/gallery-seserahan-jewelry.jpg',
-    },
-    {
-      id: 'g12',
-      category: 'event',
-      image: 'assets/images/hero-visual.jpg',
-    }
+    { id: 'g1', category: 'wedding', image: 'assets/images/gallery-wedding-hall.jpg' },
+    { id: 'g2', category: 'product', image: 'assets/images/gallery-product-seserahan.jpg' },
+    { id: 'g3', category: 'wedding', image: 'assets/images/gallery-wedding-bouquet.jpg' },
+    { id: 'g4', category: 'event', image: 'assets/images/gallery-event-stationery.jpg' },
+    { id: 'g5', category: 'wedding', image: 'assets/images/wedding-bride.jpg' },
+    { id: 'g6', category: 'product', image: 'assets/images/gallery-product-mug-navy.jpg' },
+    { id: 'g7', category: 'family', image: 'assets/images/hero-wedding.jpg' },
+    { id: 'g8', category: 'event', image: 'assets/images/gallery-content-studio.jpg' },
+    { id: 'g9', category: 'product', image: 'assets/images/gallery-product-mug-ivory.jpg' },
+    { id: 'g10', category: 'family', image: 'assets/images/gallery-event-floral.jpg' },
+    { id: 'g11', category: 'graduation', image: 'assets/images/gallery-seserahan-jewelry.jpg' },
+    { id: 'g12', category: 'event', image: 'assets/images/hero-visual.jpg' }
   ],
 
   /* Pratinjau personalisasi. Terpisah dari mugProducts,
@@ -261,7 +209,7 @@ window.ARSHA_DATA = {
       id: 'mug-1',
       name: { id: 'Customized Mug M01', en: 'Customized Mug M01' },
       tag: { id: 'Custom', en: 'Custom' },
-      /*price: 'Rp 50k',*/
+      /* price: 'Rp 50k', */
       colorHex: '#f2ece3',
       colorName: { id: 'Mug Putih', en: 'White Mug' },
       image: 'assets/images/M01.jpg',
@@ -274,7 +222,7 @@ window.ARSHA_DATA = {
       id: 'mug-2',
       name: { id: 'Customized Mug M02', en: 'Customized Mug M02' },
       tag: { id: 'Custom', en: 'Custom' },
-      /*price: 'Rp 50k',*/
+      /* price: 'Rp 50k', */
       colorHex: '#f2ece3',
       colorName: { id: 'Mug Putih', en: 'White Mug' },
       image: 'assets/images/M02.jpg',
@@ -287,7 +235,7 @@ window.ARSHA_DATA = {
       id: 'mug-3',
       name: { id: 'Customized Mug M03', en: 'Customized Mug M03' },
       tag: { id: 'Custom', en: 'Custom' },
-      /*price: 'Rp 50k',*/
+      /* price: 'Rp 50k', */
       colorHex: '#f2ece3',
       colorName: { id: 'Mug Putih', en: 'White Mug' },
       image: 'assets/images/M03.jpg',
