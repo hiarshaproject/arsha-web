@@ -65,8 +65,8 @@ window.ARSHA_TRANSLATIONS = {
 
     // Digital Wedding Invitation
     'inv.eyebrow': 'Undangan Digital',
-    'inv.title': 'Undangan Pernikahan Digital',
-    'inv.lead': 'Tiga koleksi template undangan digital bergaya editorial yang ringan, responsif, dan siap dipersonalisasi sesuai ceritamu.',
+    'inv.title': 'Undangan Digital',
+    'inv.lead': 'Koleksi template undangan digital bergaya editorial yang ringan, responsif, dan siap dipersonalisasi sesuai ceritamu.',
 
     // Photography Portfolio
     'gallery.eyebrow': 'Portofolio Fotografi',
@@ -223,8 +223,8 @@ window.ARSHA_TRANSLATIONS = {
 
     // Digital Wedding Invitation
     'inv.eyebrow': 'Digital Stationery',
-    'inv.title': 'Digital Wedding Invitation',
-    'inv.lead': 'Three editorial digital invitation templates that are fast, responsive, and effortlessly customized to reflect your story.',
+    'inv.title': 'Digital Invitation',
+    'inv.lead': 'Editorial digital invitation templates that are fast, responsive, and effortlessly customized to reflect your story.',
 
     // Photography Portfolio
     'gallery.eyebrow': 'Photography Portfolio',
