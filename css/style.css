@@ -845,18 +845,23 @@ display: block;
   overflow: hidden; background: var(--bg-soft);
 }
 .mug-preview-stage img { width: 100%; height: 100%; object-fit: cover; }
-.mug-preview-overlay {
-  position: absolute; left: 1.15rem; right: 1.15rem; bottom: 1.15rem;
-  padding: 0.9rem 1.2rem;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  background: rgba(250,250,249,0.92); backdrop-filter: blur(8px);
-  border: 1px solid rgba(191,162,111,0.45); color: var(--navy);
+
+/* Teks pelanggan, ditempel di badan mug kiri dan kanan */
+.mug-preview-text {
+  position: absolute;
+  width: 17%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  word-break: break-word;
+  font-family: var(--font-display);
+  font-size: clamp(11px, 2.2vw, 24px);
+  line-height: 1.25;
+  color: #2f2f2e;
+  pointer-events: none;
 }
-.mug-preview-custom-text { font-family: var(--font-display); font-size: 1.2rem; }
-.mug-preview-sub {
-  font-family: var(--font-ui); font-size: 0.62rem;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--taupe-dark);
-}
+.mug-text-left  { left: 36%;   top: 58%; }
+.mug-text-right { left: 62.5%; top: 65%; }
+
 .swatch-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 .swatch-btn {
   display: inline-flex; align-items: center; gap: 0.55rem;
@@ -870,7 +875,6 @@ display: block;
   width: 14px; height: 14px; border-radius: 50%;
   border: 1px solid rgba(0,0,0,0.18);
 }
-
 /* 19. Kontak & Form */
 .contact-layout {
   display: grid;
