@@ -1,9 +1,11 @@
 /* ==========================================================================
    ARSHA PROJECT — Bilingual Dictionary (Indonesian / English)
    All static UI text uses data-i18n attributes mapped here.
+   Placeholder memakai data-i18n-placeholder dengan kunci yang sama.
    ========================================================================== */
 
 window.ARSHA_TRANSLATIONS = {
+
   id: {
     // Nav & Global
     'nav.wedding': 'Wedding',
@@ -118,29 +120,36 @@ window.ARSHA_TRANSLATIONS = {
     'footer.rights': '© 2026 Arsha Project. Seluruh hak cipta dilindungi.',
     'footer.crafted': 'Minimalis Modern · Editorial · Detail Penuh Makna',
 
-    // Sub-pages
+    // Wedding Page
     'wedding.page_title': 'Layanan Pernikahan',
     'wedding.page_lead': 'Seserahan yang dirangkai dengan penuh makna, dan undangan pernikahan digital bergaya editorial untuk hari bahagiamu.',
     'wedding.ses_title': 'Koleksi Seserahan',
     'wedding.ses_lead': 'Pilihan rangkaian box akrilik, kaca, dan linen yang dapat disesuaikan dengan tema dan warna acara lamaranmu.',
     'wedding.photo_title': 'Galeri Fotografi Pernikahan',
 
+    // Visual Page
     'visual.page_title': 'Visual & Konten',
     'visual.page_lead': 'Fotografi untuk berbagai kebutuhan, yaitu pernikahan, wisuda, keluarga, produk, dan acara, serta layanan pembuatan konten bernuansa editorial.',
     'visual.pkg_eyebrow': 'Pembuatan Konten',
     'visual.pkg_title': 'Paket Produksi Konten',
     'visual.pkg_lead': 'Solusi visual siap pakai untuk brand, peluncuran produk, maupun dokumentasi momen secara langsung.',
 
+    // Gifts Page
+    'gifts.eyebrow': 'Hadiah Personal',
     'gifts.page_title': 'Hadiah & Custom',
     'gifts.page_lead': 'Hadiah personal bergaya minimalis dengan sentuhan kehangatan, cocok untuk ulang tahun, pernikahan, wisuda, dan apresiasi perusahaan.',
     'gifts.studio_eyebrow': 'Pratinjau Langsung',
     'gifts.studio_title': 'Personalisasi Mug Kamu',
-    'gifts.studio_desc': 'Coba tulis nama, inisial, atau tanggal spesial favoritmu sebelum memesan via WhatsApp.',
+    'gifts.studio_desc': 'Tulis teks untuk mug kiri dan mug kanan, lihat hasilnya langsung, lalu pesan via WhatsApp.',
     'gifts.label_color': 'Pilih Warna Keramik',
-    'gifts.label_name': 'TEKS MUG KIRI',
-    'gifts.label_sub': 'TEKS MUG KANAN',
+    'gifts.label_name': 'Teks Mug Kiri',
+    'gifts.label_sub': 'Teks Mug Kanan',
+    'gifts.placeholder_left': 'Contoh: Wahyu',
+    'gifts.placeholder_right': 'Contoh: Nia',
+    'gifts.catalog_eyebrow': 'Koleksi',
     'gifts.catalog_title': 'Katalog Mug Custom',
 
+    // Contact Page
     'contact.page_title': 'Hubungi Kami',
     'contact.page_lead': 'Ceritakan rencana acara, kebutuhan visual, atau hadiah personal yang sedang kamu siapkan. Kami siap membantu dengan hangat.',
     'contact.info_title': 'Informasi Studio',
@@ -254,6 +263,7 @@ window.ARSHA_TRANSLATIONS = {
     'order.s1.desc': 'Share your vision, preferred date, and concept with our team.',
     'order.s2.title': 'Design & Selection',
     'order.s2.desc': 'Select your service, product, color palette, or invitation template.',
+    'order.s2.title': 'Design & Selection',
     'order.s3.title': 'Production',
     'order.s3.desc': 'Thoughtful crafting and curation, executed carefully as agreed.',
     'order.s4.title': 'Delivery',
@@ -276,29 +286,36 @@ window.ARSHA_TRANSLATIONS = {
     'footer.rights': '© 2026 Arsha Project. All rights reserved.',
     'footer.crafted': 'Modern Minimalist · Editorial · Thoughtful Details',
 
-    // Sub-pages
+    // Wedding Page
     'wedding.page_title': 'Wedding Services',
     'wedding.page_lead': 'Curated seserahan styling and editorial digital wedding invitations for your celebration.',
     'wedding.ses_title': 'Seserahan Collection',
     'wedding.ses_lead': 'Acrylic, glass, and linen tray arrangements, customized to harmonize with your engagement palette and mood.',
     'wedding.photo_title': 'Wedding Photography Showcase',
 
+    // Visual Page
     'visual.page_title': 'Visual & Content',
     'visual.page_lead': 'Versatile photography for weddings, graduations, families, products, and events, alongside refined editorial content creation.',
     'visual.pkg_eyebrow': 'Content Creation',
     'visual.pkg_title': 'Production Packages',
     'visual.pkg_lead': 'Tailored visual packages for brands, product launches, and candid celebration storytelling.',
 
+    // Gifts Page
+    'gifts.eyebrow': 'Personal Gifts',
     'gifts.page_title': 'Gifts & Custom',
     'gifts.page_lead': 'Minimalist personalized gifts crafted with warmth, ideal for weddings, birthdays, graduations, and corporate appreciation.',
     'gifts.studio_eyebrow': 'Live Preview',
     'gifts.studio_title': 'Personalize Your Mug',
-    'gifts.studio_desc': 'Preview your favorite name, initials, or special date before placing your order via WhatsApp.',
+    'gifts.studio_desc': 'Write the text for the left and right mug, see the result instantly, then order via WhatsApp.',
     'gifts.label_color': 'Choose Ceramic Shade',
-    'gifts.label_name': 'LEFT MUG TEXT',
-    'gifts.label_sub': 'RIGHT MUG TEXT',
+    'gifts.label_name': 'Left Mug Text',
+    'gifts.label_sub': 'Right Mug Text',
+    'gifts.placeholder_left': 'Example: Wahyu',
+    'gifts.placeholder_right': 'Example: Nia',
+    'gifts.catalog_eyebrow': 'Collection',
     'gifts.catalog_title': 'Custom Mug Collection',
 
+    // Contact Page
     'contact.page_title': 'Contact Us',
     'contact.page_lead': 'Tell us about your upcoming celebration, visual project, or custom gift idea. We would love to hear from you.',
     'contact.info_title': 'Studio Information',
