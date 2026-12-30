@@ -137,8 +137,8 @@ window.ARSHA_TRANSLATIONS = {
     'gifts.studio_title': 'Personalisasi Mug Kamu',
     'gifts.studio_desc': 'Coba tulis nama, inisial, atau tanggal spesial favoritmu sebelum memesan via WhatsApp.',
     'gifts.label_color': 'Pilih Warna Keramik',
-    'gifts.label_name': 'Teks / Inisial Personal',
-    'gifts.label_sub': 'Tanggal / Catatan Kecil (Opsional)',
+    'gifts.label_name': 'TEKS MUG KIRI',
+    'gifts.label_sub': 'TEKS MUG KANAN',
     'gifts.catalog_title': 'Katalog Mug Custom',
 
     'contact.page_title': 'Hubungi Kami',
@@ -295,8 +295,8 @@ window.ARSHA_TRANSLATIONS = {
     'gifts.studio_title': 'Personalize Your Mug',
     'gifts.studio_desc': 'Preview your favorite name, initials, or special date before placing your order via WhatsApp.',
     'gifts.label_color': 'Choose Ceramic Shade',
-    'gifts.label_name': 'Custom Name / Monogram',
-    'gifts.label_sub': 'Date / Short Note (Optional)',
+    'gifts.label_name': 'LEFT MUG TEXT',
+    'gifts.label_sub': 'RIGHT MUG TEXT',
     'gifts.catalog_title': 'Custom Mug Collection',
 
     'contact.page_title': 'Contact Us',
