@@ -274,7 +274,7 @@
     if (!previewName || !previewSub || !inputName || !inputSub || !orderBtn) return;
 
     const config = window.ARSHA_DATA.mugStudio || {};
-    const defaultName = config.defaultName || 'Arsha & Simple.';
+    const defaultName = config.defaultName || 'Arsha & Simple';
     const defaultSub = config.defaultSub || '2026';
 
     if (imgEl && config.image) {
@@ -290,8 +290,8 @@
 
       const lang = window.ArshaLang.get();
       const waMsg = lang === 'en'
-        ? `Hello Arsha Project, I would like to order a Custom Mug:\n• Custom Text: ${nameVal}\n• Date / Note: ${subVal}`
-        : `Halo Arsha Project, saya ingin memesan Customized Mug:\n• Teks Personal: ${nameVal}\n• Tanggal / Catatan: ${subVal}`;
+        ? `Hello Arsha Project, I would like to order a Custom Mug:\n• Left Mug Text: ${nameVal}\n• Right Mug Text: ${subVal}`
+        : `Halo Arsha Project, saya ingin memesan Customized Mug:\n• Teks Mug Kiri: ${nameVal}\n• Teks Mug Kanan: ${subVal}`;
       orderBtn.setAttribute('href', window.ArshaNav.buildWhatsAppUrl(waMsg));
     };
 
