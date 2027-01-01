@@ -73,7 +73,7 @@ window.ARSHA_TRANSLATIONS = {
     // Photography Portfolio
     'gallery.eyebrow': 'Portofolio Fotografi',
     'gallery.title': 'Cerita Visual di Balik Setiap Lensa',
-    'gallery.lead': 'Dari pernikahan, wisuda, dan keluarga, hingga produk dan acara. Kami mengabadikan momen dengan rasa editorial yang jujur dan tak lekang waktu.',
+    'gallery.lead': 'Dari pernikahan, wisuda, dan keluarga, hingga produk, properti, dan acara. Kami mengabadikan momen dengan rasa editorial yang jujur dan tak lekang waktu.',
     'gallery.filter.all': 'Semua',
     'gallery.filter.wedding': 'Pernikahan',
     'gallery.filter.graduation': 'Wisuda',
@@ -129,7 +129,7 @@ window.ARSHA_TRANSLATIONS = {
 
     // Visual Page
     'visual.page_title': 'Visual & Konten',
-    'visual.page_lead': 'Fotografi untuk berbagai kebutuhan, yaitu pernikahan, wisuda, keluarga, produk, dan acara, serta layanan pembuatan konten bernuansa editorial.',
+    'visual.page_lead': 'Fotografi untuk berbagai kebutuhan, yaitu pernikahan, wisuda, keluarga, produk, interior dan properti, serta acara, ditambah layanan pembuatan konten bernuansa editorial.',
     'visual.pkg_eyebrow': 'Pembuatan Konten',
     'visual.pkg_title': 'Paket Produksi Konten',
     'visual.pkg_lead': 'Solusi visual siap pakai untuk brand, peluncuran produk, maupun dokumentasi momen secara langsung.',
@@ -238,7 +238,7 @@ window.ARSHA_TRANSLATIONS = {
     // Photography Portfolio
     'gallery.eyebrow': 'Photography Portfolio',
     'gallery.title': 'Visual Stories Through Our Lens',
-    'gallery.lead': 'From weddings, graduations, and families to products and events, we capture authentic moments with an editorial sensibility.',
+    'gallery.lead': 'From weddings, graduations, and family portraits to products, property, and events. We capture moments with an honest, timeless editorial feel.',
     'gallery.filter.all': 'All',
     'gallery.filter.wedding': 'Wedding',
     'gallery.filter.graduation': 'Graduation',
@@ -295,7 +295,7 @@ window.ARSHA_TRANSLATIONS = {
 
     // Visual Page
     'visual.page_title': 'Visual & Content',
-    'visual.page_lead': 'Versatile photography for weddings, graduations, families, products, and events, alongside refined editorial content creation.',
+    'visual.page_lead': 'Photography for every occasion, from weddings, graduations, and family portraits to products, interiors and property, and events, plus editorial-style content creation.',
     'visual.pkg_eyebrow': 'Content Creation',
     'visual.pkg_title': 'Production Packages',
     'visual.pkg_lead': 'Tailored visual packages for brands, product launches, and candid celebration storytelling.',
