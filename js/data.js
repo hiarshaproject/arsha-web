@@ -136,7 +136,7 @@ window.ARSHA_DATA = {
       coupleSample: { first: 'Made', second: 'Wahyu' },
       dateSample: '14 · 08 · 2027',
       image: 'assets/images/invitation-bali-classic.jpg',
-      previewUrl: 'https://arshaproject.id/made-niluh/',
+      previewUrl: 'https://arshaproject.id/invite/made-niluh/',
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Classic',
       desc: {
@@ -153,7 +153,7 @@ window.ARSHA_DATA = {
       coupleSample: { first: 'Bagas', second: 'Klara' },
       dateSample: '02 · 10 · 2027',
       image: 'assets/images/invitation-bali-elegant.jpg',
-      previewUrl: 'https://arshaproject.id/nadia-raka/',
+      previewUrl: 'https://arshaproject.id/invite/nadia-raka/',
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Elegant',
       desc: {
@@ -170,7 +170,7 @@ window.ARSHA_DATA = {
       coupleSample: { first: 'Dimas', second: 'Aulia' },
       dateSample: '20 · 11 · 2027',
       image: 'assets/images/invitation-bali-luxury.jpg',
-      previewUrl: 'https://arshaproject.id/samadi-anggreni/',
+      previewUrl: 'https://arshaproject.id/invite/samadi-anggreni/',
       tier: { id: 'Digital Invitation', en: 'Digital Invitation' },
       name: 'Bali Luxury',
       desc: {
