@@ -182,7 +182,7 @@ window.ARSHA_DATA = {
   ],
 
   galleryItems: [
-    { id: 'g1', category: 'wedding', image: 'assets/images/gallery-wedding-hall.jpg' },
+    { id: 'g1', category: 'graduation', image: 'assets/images/w1.webp' },
     { id: 'g2', category: 'property', image: 'assets/images/p5.webp' },
     { id: 'g3', category: 'graduation', image: 'assets/images/w10.webp' },
     { id: 'g4', category: 'graduation', image: 'assets/images/w3.webp' },
@@ -202,6 +202,7 @@ window.ARSHA_DATA = {
     { id: 'g18', category: 'property', image: 'assets/images/p12.webp' },
     { id: 'g19', category: 'property', image: 'assets/images/p2.webp' },
     { id: 'g20', category: 'graduation', image: 'assets/images/w1.webp' },
+    { id: 'g20', category: 'wedding', image: 'assets/images/gallery-wedding-hall.jpg' },
     { id: 'g21', category: 'graduation', image: 'assets/images/w9.webp' },
     { id: 'g22', category: 'graduation', image: 'assets/images/w4.webp' },
     { id: 'g23', category: 'graduation', image: 'assets/images/w7.webp' },
