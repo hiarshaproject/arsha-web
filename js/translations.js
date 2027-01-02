@@ -80,6 +80,7 @@ window.ARSHA_TRANSLATIONS = {
     'gallery.filter.family': 'Keluarga',
     'gallery.filter.product': 'Produk',
     'gallery.filter.event': 'Acara',
+    'gallery.scroll_hint': 'Geser buat foto lainnya >>>',
 
     // Custom Gifts & Content Dual Panels
     'dual.mug.eyebrow': 'Hadiah Personal',
@@ -245,6 +246,7 @@ window.ARSHA_TRANSLATIONS = {
     'gallery.filter.family': 'Family',
     'gallery.filter.product': 'Product',
     'gallery.filter.event': 'Event',
+    'gallery.scroll_hint': 'Swipe for more photos >>>',
 
     // Custom Gifts & Content Dual Panels
     'dual.mug.eyebrow': 'Personalized Gifts',
@@ -263,7 +265,6 @@ window.ARSHA_TRANSLATIONS = {
     'order.s1.desc': 'Share your vision, preferred date, and concept with our team.',
     'order.s2.title': 'Design & Selection',
     'order.s2.desc': 'Select your service, product, color palette, or invitation template.',
-    'order.s2.title': 'Design & Selection',
     'order.s3.title': 'Production',
     'order.s3.desc': 'Thoughtful crafting and curation, executed carefully as agreed.',
     'order.s4.title': 'Delivery',
