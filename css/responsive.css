@@ -171,8 +171,6 @@
     overflow-x: auto !important;
     overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y !important;
     padding-bottom: 0.5rem;
   }
 
@@ -180,16 +178,11 @@
     flex: 0 0 auto !important;
     flex-shrink: 0 !important;
     margin-bottom: 0;
-    touch-action: pan-x pan-y !important;
   }
 
-  /* Foto tidak boleh menangkap sentuhan, biar geseran jadi scroll.
-     Klik tetap jalan karena yang menerima tombolnya. */
   .masonry-grid .gallery-item img {
-    pointer-events: none;
     -webkit-user-drag: none;
     user-select: none;
-    -webkit-touch-callout: none;
   }
 
   .gallery-overlay {
@@ -302,9 +295,7 @@
     overflow-x: auto !important;
     overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
     scroll-snap-type: none;
-    touch-action: pan-x pan-y !important;
     padding-bottom: 0.75rem;
   }
 
@@ -316,15 +307,14 @@
     max-width: 300px;
     margin-bottom: 0;
     scroll-snap-align: none;
-    touch-action: pan-x pan-y !important;
   }
 
   .masonry-grid .gallery-item img {
     height: 280px;
-    pointer-events: none;
+    width: 100%;
+    object-fit: cover;
     -webkit-user-drag: none;
     user-select: none;
-    -webkit-touch-callout: none;
   }
 
   .gallery-overlay {
