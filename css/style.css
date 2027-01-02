@@ -64,13 +64,13 @@
 
 /* 2. Base */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 body {
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--text-body);
   line-height: 1.72;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background var(--base), color var(--base);
 }
 body.no-scroll { overflow: hidden; }
@@ -536,12 +536,18 @@ h4 { font-size: 1.15rem; }
   column-count: unset;
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: flex-start;
   gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: 0.85rem;
   scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
   -webkit-overflow-scrolling: touch;
   scrollbar-color: var(--taupe) transparent;
   scrollbar-width: thin;
@@ -553,11 +559,13 @@ h4 { font-size: 1.15rem; }
 .gallery-item {
   break-inside: auto;
   flex: 0 0 auto;
+  flex-shrink: 0;
   width: clamp(250px, 28vw, 380px);
   margin-bottom: 0;
   position: relative; overflow: hidden;
   background: var(--bg-soft); cursor: zoom-in; text-align: left;
   scroll-snap-align: start;
+  touch-action: pan-x;
 }
 .gallery-item.hidden-item { display: none; }
 .gallery-item img {
@@ -608,6 +616,7 @@ h4 { font-size: 1.15rem; }
 @media (max-width: 768px) {
   .masonry-grid .gallery-item { width: clamp(220px, 72vw, 300px); }
   .masonry-grid .gallery-item img { height: 280px; }
+  .gallery-scroll-hint::after { content: none; }
 }
 
 .lightbox {
@@ -1069,4 +1078,4 @@ textarea.form-control { min-height: 130px; resize: vertical; }
 .demo-modal-link:hover { color: var(--white); }
 .demo-modal-close { font-size: 1.5rem; line-height: 1; color: var(--white); }
 .demo-modal-frame { flex: 1; width: 100%; border: 0; background: var(--white); }
-```[cite: 2]
+```[cite: 3]
