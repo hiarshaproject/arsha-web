@@ -150,7 +150,18 @@
     column-count: unset;
     display: flex;
     flex-direction: row;
+    align-items: stretch;
     gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    padding-bottom: 0.5rem;
+  }
+
+  .gallery-item {
+    flex: 0 0 auto;
+    flex-shrink: 0;
   }
 
   .testimonial-viewport {
@@ -212,13 +223,22 @@
     column-count: unset;
     display: flex;
     flex-direction: row;
+    align-items: stretch;
     gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x;
+    padding-bottom: 0.5rem;
   }
 
   .gallery-item {
     flex: 0 0 auto;
+    flex-shrink: 0;
     width: clamp(220px, 72vw, 300px);
     margin-bottom: 0;
+    scroll-snap-align: start;
   }
 
   .gallery-item img {
@@ -418,6 +438,14 @@
     bottom: -0.3rem;
   }
 
+  .gallery-scroll-hint {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 0.25rem;
+    font-size: 0.72rem;
+  }
+
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
@@ -440,6 +468,10 @@
   .catalog-body,
   .invitation-body {
     padding: 0.75rem;
+  }
+
+  .gallery-scroll-hint {
+    font-size: 0.62rem;
   }
 
   /* Tulisan tetap ada, hanya dikecilkan */
