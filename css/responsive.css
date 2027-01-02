@@ -146,22 +146,35 @@
   }
 
   /* Tetap scroll horizontal di tablet kecil */
+  #portfolio,
+  #portfolio .container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .masonry-grid {
-    column-count: unset;
-    display: flex;
-    flex-direction: row;
+    column-count: unset !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: stretch;
     gap: 1rem;
-    overflow-x: auto;
-    overflow-y: hidden;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     touch-action: pan-x;
     padding-bottom: 0.5rem;
   }
 
-  .gallery-item {
-    flex: 0 0 auto;
-    flex-shrink: 0;
+  .masonry-grid .gallery-item {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    margin-bottom: 0;
   }
 
   .testimonial-viewport {
@@ -173,7 +186,7 @@
   }
 }
 
-/* HP */
+/* HP (mode portrait) */
 @media (max-width: 640px) {
   :root {
     --section-pad: 3rem;
@@ -218,30 +231,38 @@
     grid-template-columns: 1fr;
   }
 
-  /* Tetap scroll horizontal di HP */
+  /* Scroll horizontal stabil di portrait HP */
   .masonry-grid {
-    column-count: unset;
-    display: flex;
-    flex-direction: row;
+    column-count: unset !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: stretch;
     gap: 0.75rem;
-    overflow-x: auto;
-    overflow-y: hidden;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: scroll !important;
+    overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-    touch-action: pan-x;
-    padding-bottom: 0.5rem;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: none;
+    touch-action: auto;
+    padding-bottom: 0.75rem;
   }
 
-  .gallery-item {
-    flex: 0 0 auto;
-    flex-shrink: 0;
-    width: clamp(220px, 72vw, 300px);
+  .masonry-grid .gallery-item {
+    flex: 0 0 72vw !important;
+    flex-shrink: 0 !important;
+    width: 72vw !important;
+    min-width: 220px;
+    max-width: 300px;
     margin-bottom: 0;
-    scroll-snap-align: start;
+    scroll-snap-align: none;
+    touch-action: auto;
   }
 
-  .gallery-item img {
+  .masonry-grid .gallery-item img {
     height: 280px;
   }
 
@@ -426,6 +447,7 @@
   }
 
   .filter-bar {
+    flex-wrap: wrap;
     gap: 0.5rem 1.2rem;
     margin-bottom: 1.75rem;
   }
@@ -440,10 +462,16 @@
 
   .gallery-scroll-hint {
     margin-left: 0;
+    flex: 0 0 100%;
     width: 100%;
     justify-content: flex-start;
+    white-space: normal;
     padding-top: 0.25rem;
     font-size: 0.72rem;
+  }
+
+  .gallery-scroll-hint::after {
+    content: none;
   }
 
   .footer-bottom {
