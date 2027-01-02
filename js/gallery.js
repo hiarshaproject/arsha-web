@@ -51,7 +51,7 @@
       if (e.target === lb) closeLightbox();
     });
 
-    // Touch swipe support
+    // Touch swipe support (hanya untuk lightbox)
     let touchStartX = 0;
     lb.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -126,19 +126,25 @@
         const title = window.ArshaLang.loc(item.title);
         const catLabel = item.category.charAt(0).toUpperCase() + item.category.slice(1);
         return `
-          <button type="button" class="gallery-item" data-gallery-id="${item.id}" aria-label="${title}">
+          <div role="button" tabindex="0" class="gallery-item" data-gallery-id="${item.id}" aria-label="${title}">
             <img src="${resolvePath(item.image)}" alt="${title}" loading="lazy" decoding="async" />
             <div class="gallery-overlay">
               <span class="gallery-cat">${catLabel}</span>
               <span class="gallery-title">${title}</span>
             </div>
-          </button>
+          </div>
         `;
       })
       .join('');
 
-    container.querySelectorAll('.gallery-item').forEach((btn) => {
-      btn.addEventListener('click', () => openLightbox(btn.getAttribute('data-gallery-id')));
+    container.querySelectorAll('.gallery-item').forEach((el) => {
+      el.addEventListener('click', () => openLightbox(el.getAttribute('data-gallery-id')));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(el.getAttribute('data-gallery-id'));
+        }
+      });
     });
   }
 
