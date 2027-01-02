@@ -80,7 +80,7 @@ window.ARSHA_TRANSLATIONS = {
     'gallery.filter.family': 'Keluarga',
     'gallery.filter.product': 'Produk',
     'gallery.filter.event': 'Acara',
-    'gallery.scroll_hint': 'Geser buat foto lainnya >>>',
+    'gallery.scroll_hint': 'Geser buat foto lainnya',
 
     // Custom Gifts & Content Dual Panels
     'dual.mug.eyebrow': 'Hadiah Personal',
@@ -246,7 +246,7 @@ window.ARSHA_TRANSLATIONS = {
     'gallery.filter.family': 'Family',
     'gallery.filter.product': 'Product',
     'gallery.filter.event': 'Event',
-    'gallery.scroll_hint': 'Swipe for more photos >>>',
+    'gallery.scroll_hint': 'Swipe for more photos',
 
     // Custom Gifts & Content Dual Panels
     'dual.mug.eyebrow': 'Personalized Gifts',
