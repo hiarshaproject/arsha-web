@@ -205,7 +205,7 @@ h4 { font-size: 1.15rem; }
   object-position: left center;
 }
 .brand-logo-sub {
-display: block;
+  display: block;
   margin-top: 5px;
   font-family: var(--font-ui);
   font-size: 0.52rem;
@@ -511,7 +511,7 @@ display: block;
 .invitation-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
 .invitation-actions .btn { padding: 0.78rem 0.9rem; font-size: 0.64rem; letter-spacing: 0.16em; }
 
-/* 11. Photography */
+/* 11. Photography (Horizontal Scroll) */
 .filter-bar {
   display: flex; flex-wrap: wrap; align-items: center;
   gap: 0.5rem 1.75rem; padding-bottom: 1rem;
@@ -531,15 +531,42 @@ display: block;
 }
 .filter-btn:hover, .filter-btn.active { color: var(--text); }
 .filter-btn.active::after { width: 100%; }
-.masonry-grid { column-count: 3; column-gap: clamp(1rem, 2vw, 1.5rem); }
+
+.masonry-grid {
+  column-count: unset;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.85rem;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--taupe) transparent;
+  scrollbar-width: thin;
+}
+.masonry-grid::-webkit-scrollbar { height: 6px; }
+.masonry-grid::-webkit-scrollbar-thumb { background: var(--taupe); }
+.masonry-grid::-webkit-scrollbar-track { background: transparent; }
+
 .gallery-item {
-  break-inside: avoid; display: block; width: 100%;
-  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  break-inside: auto;
+  flex: 0 0 auto;
+  width: clamp(250px, 28vw, 380px);
+  margin-bottom: 0;
   position: relative; overflow: hidden;
   background: var(--bg-soft); cursor: zoom-in; text-align: left;
+  scroll-snap-align: start;
 }
 .gallery-item.hidden-item { display: none; }
-.gallery-item img { width: 100%; transition: transform 0.85s var(--ease); }
+.gallery-item img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.85s var(--ease);
+}
 .gallery-item:hover img { transform: scale(1.05); }
 .gallery-overlay {
   position: absolute; inset: 0; padding: 1.35rem;
@@ -556,6 +583,12 @@ display: block;
   color: var(--taupe-light); margin-bottom: 0.25rem;
 }
 .gallery-title { font-family: var(--font-display); font-size: 1.15rem; color: var(--white); }
+
+@media (max-width: 768px) {
+  .masonry-grid .gallery-item { width: clamp(220px, 72vw, 300px); }
+  .masonry-grid .gallery-item img { height: 280px; }
+}
+
 .lightbox {
   position: fixed; inset: 0; z-index: 2000; padding: 2rem;
   display: flex; align-items: center; justify-content: center;
@@ -875,6 +908,7 @@ display: block;
   width: 14px; height: 14px; border-radius: 50%;
   border: 1px solid rgba(0,0,0,0.18);
 }
+
 /* 19. Kontak & Form */
 .contact-layout {
   display: grid;
@@ -1014,3 +1048,4 @@ textarea.form-control { min-height: 130px; resize: vertical; }
 .demo-modal-link:hover { color: var(--white); }
 .demo-modal-close { font-size: 1.5rem; line-height: 1; color: var(--white); }
 .demo-modal-frame { flex: 1; width: 100%; border: 0; background: var(--white); }
+```[cite: 2]
