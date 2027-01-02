@@ -231,6 +231,44 @@
     grid-template-columns: 1fr;
   }
 
+  /* Toolbar galeri & hint di portrait */
+  .gallery-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .filter-btn {
+    font-size: 0.65rem;
+  }
+
+  .filter-btn::after {
+    bottom: -0.3rem;
+  }
+
+  .gallery-scroll-hint {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+    white-space: normal;
+    padding-top: 0.15rem;
+    font-size: 0.72rem;
+  }
+
+  .gallery-scroll-hint::after {
+    content: none;
+  }
+
   /* Scroll horizontal stabil di portrait HP */
   .masonry-grid {
     column-count: unset !important;
@@ -444,34 +482,6 @@
 
   .final-cta::before {
     inset: 0.75rem;
-  }
-
-  .filter-bar {
-    flex-wrap: wrap;
-    gap: 0.5rem 1.2rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .filter-btn {
-    font-size: 0.65rem;
-  }
-
-  .filter-btn::after {
-    bottom: -0.3rem;
-  }
-
-  .gallery-scroll-hint {
-    margin-left: 0;
-    flex: 0 0 100%;
-    width: 100%;
-    justify-content: flex-start;
-    white-space: normal;
-    padding-top: 0.25rem;
-    font-size: 0.72rem;
-  }
-
-  .gallery-scroll-hint::after {
-    content: none;
   }
 
   .footer-bottom {
