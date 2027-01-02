@@ -66,11 +66,10 @@
 .hero-slide.active img { animation: heroZoom 7s var(--ease) both; }
 .page-hero-bg img { animation: heroZoom 6s var(--ease) both; }
 
-/* 5. Kartu katalog muncul berurutan */
+/* 5. Kartu katalog muncul berurutan (galeri horizontal dibiarkan bebas transform) */
 .catalog-card,
 .invitation-card,
 .service-card,
-.gallery-item,
 .step-item {
   animation: fadeSlideUp 0.7s var(--ease) both;
 }
@@ -110,15 +109,13 @@
   .catalog-card:active,
   .invitation-card:active,
   .service-card:active,
-  .gallery-item:active,
   .filter-btn:active,
   .mobile-nav-link:active {
     transform: scale(0.985);
     transition: transform 0.15s var(--ease);
   }
   .catalog-card:active .catalog-media img,
-  .service-card:active .service-card-media img,
-  .gallery-item:active img {
+  .service-card:active .service-card-media img {
     transform: scale(1.05);
   }
   .marquee-track { animation-duration: 24s; }
@@ -150,7 +147,6 @@
   .catalog-card,
   .invitation-card,
   .service-card,
-  .gallery-item,
   .step-item,
   .section-header .eyebrow::after {
     animation: none !important;
